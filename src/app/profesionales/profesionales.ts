@@ -1,18 +1,29 @@
-import { HttpClient } from "@angular/common/http";
-import { Component, signal } from "@angular/core";
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ProfesionalesService } from '../services/profesionales.service';
+import { Profesional } from '../models/modelos';
+import { TarjetaProfesional } from './tarjeta-profesional/tarjeta-profesional';
 
 @Component({
-    selector: 'app-profesionales',
-    templateUrl: './profesionales.html',
-    styleUrl: './profesionales.css'
+  selector: 'app-profesionales',
+  imports: [TarjetaProfesional, RouterLink],
+  templateUrl: './profesionales.html',
+  styleUrl: './profesionales.css',
 })
-
 export class Profesionales {
-    titulo = 'Nuestros profesionales';
-    profesionales = signal<any[]>([]);
+  titulo = 'Nuestros profesionales';
+  profesionales = signal<Profesional[]>([]);
+  seleccionado = signal<Profesional | null>(null);
 
-    constructor (http:HttpClient){
-        http.get<any[]>('http://localhost:3000/profesionales')
-        .subscribe(datos => this.profesionales.set(datos));
-    }
+  constructor(profesionalesService: ProfesionalesService) {
+    profesionalesService.listar().subscribe((datos) => this.profesionales.set(datos));
+  }
+
+  verDetalle(profesional: Profesional) {
+    this.seleccionado.set(profesional);
+  }
+
+  cerrarDetalle() {
+    this.seleccionado.set(null);
+  }
 }
