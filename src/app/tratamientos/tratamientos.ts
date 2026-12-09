@@ -1,19 +1,29 @@
-import { HttpClient } from "@angular/common/http";
-import { Component, signal } from "@angular/core";
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TratamientosService } from '../services/tratamientos.service';
+import { Tratamiento } from '../models/modelos';
+import { TarjetaTratamiento } from './tarjeta-tratamiento/tarjeta-tratamiento';
 
 @Component({
-    selector:'app-tratamientos',
-    templateUrl: './tratamientos.html',
-    styleUrl:'./tratamientos.css'
+  selector: 'app-tratamientos',
+  imports: [TarjetaTratamiento, RouterLink],
+  templateUrl: './tratamientos.html',
+  styleUrl: './tratamientos.css',
 })
+export class Tratamientos {
+  titulo = 'Nuestros Tratamientos';
+  tratamientos = signal<Tratamiento[]>([]);
+  seleccionado = signal<Tratamiento | null>(null);
 
-export class Tratamientos{
-    titulo="Nuestros Tratamientos";
-    tratamientos = signal <any[]>([]);
-    
-    constructor (http:HttpClient){
-        http.get<any[]>('http://localhost:3000/tratamientos')
-        .subscribe(datos => this.tratamientos.set(datos));
-    }
-    
+  constructor(tratamientosService: TratamientosService) {
+    tratamientosService.listar().subscribe((datos) => this.tratamientos.set(datos));
+  }
+
+  verDetalle(tratamiento: Tratamiento) {
+    this.seleccionado.set(tratamiento);
+  }
+
+  cerrarDetalle() {
+    this.seleccionado.set(null);
+  }
 }

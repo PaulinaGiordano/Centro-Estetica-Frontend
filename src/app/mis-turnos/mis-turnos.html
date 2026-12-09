@@ -1,0 +1,95 @@
+<div class="container my-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="title">Mis turnos</h2>
+    <a class="btn btn-login" routerLink="/turnos"> <i class="bi bi-plus-lg"></i> Sacar un turno </a>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+
+  @if (mensaje()) {
+    <div class="alert alert-success">{{ mensaje() }}</div>
+  }
+
+  @if (reprogramando(); as r) {
+    <div class="caja mb-4">
+      <h5 class="mb-1">Reprogramar turno</h5>
+      <p class="text-muted mb-3">
+        {{ r.tratamiento }} con {{ r.profesional }} {{ r.profesionalApellido }} (hoy:
+        {{ r.fecha | date: 'dd/MM/yyyy' }} a las {{ r.hora.substring(0, 5) }})
+      </p>
+
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-md-4">
+          <label class="form-label">Nueva fecha</label>
+          <input
+            type="date"
+            class="form-control"
+            #cajaFecha
+            [min]="hoy"
+            (change)="cargarHoras(r.idProfesional, cajaFecha.value)"
+          />
+        </div>
+
+        <div class="col-12 col-md-4">
+          <label class="form-label">Nuevo horario</label>
+          <select class="form-select" #cajaHora>
+            <option value="">Elegí un horario</option>
+            @for (h of horas(); track h) {
+              <option [value]="h">{{ h }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-12 col-md-4 d-flex gap-2">
+          <button
+            class="btn btn-login"
+            (click)="confirmarReprogramar(r.idTurno, cajaFecha.value, cajaHora.value)"
+          >
+            Confirmar
+          </button>
+          <button class="btn btn-outline-secondary" (click)="cerrarReprogramar()">Volver</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <table class="table align-middle tabla-adaptable">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Tratamiento</th>
+        <th>Profesional</th>
+        <th>Estado</th>
+        <th class="text-end"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of turnos(); track t.idTurno) {
+        <tr>
+          <td data-label="Fecha">{{ t.fecha | date: 'dd/MM/yyyy' }}</td>
+          <td data-label="Hora">{{ t.hora.substring(0, 5) }}</td>
+          <td data-label="Tratamiento">{{ t.tratamiento }}</td>
+          <td data-label="Profesional">{{ t.profesional }} {{ t.profesionalApellido }}</td>
+          <td data-label="Estado">{{ t.estado }}</td>
+          <td data-label="" class="text-end">
+            @if (t.estado !== 'Cancelado') {
+              <button class="btn btn-sm btn-outline-secondary me-2" (click)="abrirReprogramar(t)">
+                Reprogramar
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="cancelar(t.idTurno)">
+                Cancelar
+              </button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="text-center text-muted">Todavía no sacaste ningún turno.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

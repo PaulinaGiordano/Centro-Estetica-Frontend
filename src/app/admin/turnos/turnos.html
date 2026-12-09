@@ -1,8 +1,39 @@
-<div class="container py-5">
+<div class="container my-5">
+  <h2 class="title mb-4">Turnos</h2>
 
-  <h2 class="mb-4">Turnos</h2>
+  <div class="row g-2 align-items-end mb-4">
+    <div class="col-12 col-md-4">
+      <label class="form-label">Estado</label>
+      <select class="form-select" #cajaFiltroEstado>
+        <option value="">Todos</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="Confirmado">Confirmado</option>
+        <option value="Cancelado">Cancelado</option>
+      </select>
+    </div>
 
-  <table class="table align-middle">
+    <div class="col-12 col-md-4">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" #cajaFiltroFecha />
+    </div>
+
+    <div class="col-12 col-md-4 d-flex gap-2">
+      <button
+        class="btn btn-login"
+        (click)="filtrar(cajaFiltroEstado.value, cajaFiltroFecha.value)"
+      >
+        Filtrar
+      </button>
+      <button
+        class="btn btn-outline-secondary"
+        (click)="cajaFiltroEstado.value = ''; cajaFiltroFecha.value = ''; limpiar()"
+      >
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <table class="table align-middle tabla-adaptable">
     <thead>
       <tr>
         <th>Fecha</th>
@@ -12,18 +43,38 @@
         <th>Profesional</th>
         <th>Tratamiento</th>
         <th>Estado</th>
+        <th class="text-end">Acciones</th>
       </tr>
     </thead>
     <tbody>
       @for (t of turnos(); track t.idTurno) {
         <tr>
-          <td>{{ t.fecha | date:'dd/MM/yyyy' }}</td>
-          <td>{{ t.hora }}</td>
-          <td>{{ t.cliente }}</td>
-          <td>{{ t.telefono }}</td>
-          <td>{{ t.profesional }}</td>
-          <td>{{ t.tratamiento }}</td>
-          <td>{{ t.estado }}</td>
+          <td data-label="Fecha">{{ t.fecha | date: 'dd/MM/yyyy' }}</td>
+          <td data-label="Hora">{{ t.hora }}</td>
+          <td data-label="Cliente">{{ t.cliente }}</td>
+          <td data-label="Teléfono">{{ t.telefono }}</td>
+          <td data-label="Profesional">{{ t.profesional }}</td>
+          <td data-label="Tratamiento">{{ t.tratamiento }}</td>
+          <td data-label="Estado">
+            <select
+              class="form-select form-select-sm"
+              #cajaEstado
+              (change)="cambiarEstado(t.idTurno, cajaEstado.value)"
+            >
+              <option value="Pendiente" [selected]="t.estado === 'Pendiente'">Pendiente</option>
+              <option value="Confirmado" [selected]="t.estado === 'Confirmado'">Confirmado</option>
+              <option value="Cancelado" [selected]="t.estado === 'Cancelado'">Cancelado</option>
+            </select>
+          </td>
+          <td data-label="" class="text-end">
+            <button class="accion borrar" (click)="borrar(t.idTurno)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="text-center text-muted">No hay turnos con esos filtros.</td>
         </tr>
       }
     </tbody>
