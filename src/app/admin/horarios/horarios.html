@@ -2,8 +2,8 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="title">
       Horarios
-      @if (profesional()) {
-        de {{ profesional().nombre }} {{ profesional().apellido }}
+      @if (profesional(); as p) {
+        de {{ p.nombre }} {{ p.apellido }}
       }
     </h2>
     <a class="btn btn-outline-secondary" routerLink="/admin/profesionales">Volver</a>
@@ -65,7 +65,7 @@
     </form>
   </div>
 
-  <table class="table align-middle">
+  <table class="table align-middle tabla-adaptable">
     <thead>
       <tr>
         <th>Día</th>
@@ -77,10 +77,10 @@
     <tbody>
       @for (h of horarios(); track h.idHorario) {
         <tr>
-          <td>{{ h.dia_semana }}</td>
-          <td>{{ h.hora_inicio.substring(0, 5) }}</td>
-          <td>{{ h.hora_fin.substring(0, 5) }}</td>
-          <td class="text-end">
+          <td data-label="Día">{{ h.dia_semana }}</td>
+          <td data-label="Desde">{{ h.hora_inicio.substring(0, 5) }}</td>
+          <td data-label="Hasta">{{ h.hora_fin.substring(0, 5) }}</td>
+          <td data-label="" class="text-end">
             <button class="accion" (click)="editar(h)">
               <i class="bi bi-pencil"></i>
             </button>

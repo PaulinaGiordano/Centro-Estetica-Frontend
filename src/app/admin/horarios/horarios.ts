@@ -1,7 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { HorariosService, DatosHorario } from '../../services/horarios.service';
+import { ProfesionalesService } from '../../services/profesionales.service';
+import { DiaSemana, Horario, Profesional } from '../../models/modelos';
 
 @Component({
   selector: 'app-horarios-admin',
@@ -11,32 +13,33 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 })
 export class HorariosAdmin {
   idProfesional = 0;
-  profesional = signal<any>(null);
-  horarios = signal<any[]>([]);
-  editando = signal<any>(null);
+  profesional = signal<Profesional | null>(null);
+  horarios = signal<Horario[]>([]);
+  editando = signal<Horario | null>(null);
   error = signal('');
-  dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+  dias: DiaSemana[] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
 
   constructor(
-    private http: HttpClient,
+    private horariosService: HorariosService,
+    profesionalesService: ProfesionalesService,
     ruta: ActivatedRoute,
   ) {
     this.idProfesional = Number(ruta.snapshot.params['id']);
 
-    this.http
-      .get<any>('http://localhost:3000/profesionales/' + this.idProfesional)
+    profesionalesService
+      .obtener(this.idProfesional)
       .subscribe((datos) => this.profesional.set(datos));
 
     this.cargar();
   }
 
   cargar() {
-    this.http
-      .get<any[]>('http://localhost:3000/horarios/profesional/' + this.idProfesional)
+    this.horariosService
+      .porProfesional(this.idProfesional)
       .subscribe((datos) => this.horarios.set(datos));
   }
 
-  editar(horario: any) {
+  editar(horario: Horario) {
     this.editando.set(horario);
     this.error.set('');
   }
@@ -48,16 +51,17 @@ export class HorariosAdmin {
   }
 
   guardar(dia: string, inicio: string, fin: string, formulario: HTMLFormElement) {
-    const datos = {
+    const datos: DatosHorario = {
       idProfesional: this.idProfesional,
-      dia_semana: dia,
+      dia_semana: dia as DiaSemana,
       hora_inicio: inicio,
       hora_fin: fin,
     };
 
-    const pedido = this.editando()
-      ? this.http.put('http://localhost:3000/horarios/' + this.editando().idHorario, datos)
-      : this.http.post('http://localhost:3000/horarios', datos);
+    const actual = this.editando();
+    const pedido = actual
+      ? this.horariosService.modificar(actual.idHorario, datos)
+      : this.horariosService.crear(datos);
 
     pedido.subscribe({
       next: () => {
@@ -71,6 +75,6 @@ export class HorariosAdmin {
   }
 
   borrar(id: number) {
-    this.http.delete('http://localhost:3000/horarios/' + id).subscribe(() => this.cargar());
+    this.horariosService.borrar(id).subscribe(() => this.cargar());
   }
 }

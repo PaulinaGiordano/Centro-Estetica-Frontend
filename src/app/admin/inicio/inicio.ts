@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-inicio-admin',
@@ -8,11 +9,13 @@ import { RouterLink, Router } from '@angular/router';
   styleUrl: './inicio.css',
 })
 export class InicioAdmin {
-  constructor(private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) {}
 
   salir() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('usuario');
+    this.authService.salir();
     this.router.navigate(['/login']);
   }
 }

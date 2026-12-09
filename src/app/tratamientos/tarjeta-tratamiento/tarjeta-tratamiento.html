@@ -1,0 +1,8 @@
+<div class="card h-100" (click)="seleccionar.emit(tratamiento())">
+  <div class="card-body">
+    <h5 class="card-title">{{ tratamiento().nombre }}</h5>
+    <p class="card-text">{{ tratamiento().descripcion }}</p>
+    <span class="duracion">{{ tratamiento().duracion }} min</span>
+    <p class="ver-mas mt-3 mb-0">Ver detalle <i class="bi bi-arrow-right"></i></p>
+  </div>
+</div>

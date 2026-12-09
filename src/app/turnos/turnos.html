@@ -8,6 +8,13 @@
   } @else {
     <p class="subtitulo-turno">Reservando como {{ usuario.nombre }} {{ usuario.apellido }}</p>
 
+    @if (nombreProfesional()) {
+      <div class="alert alert-light">
+        Turno con <strong>{{ nombreProfesional() }}</strong
+        >. Elegí el tratamiento que te querés hacer.
+      </div>
+    }
+
     @if (mensaje()) {
       <div class="alert alert-success">
         {{ mensaje() }} <a routerLink="/mis-turnos">Ver mis turnos</a>
@@ -39,8 +46,13 @@
             required
           >
             <option value="">Elegí un tratamiento</option>
-            @for (t of tratamientos(); track t.idTratamiento) {
-              <option [value]="t.idTratamiento">{{ t.nombre }}</option>
+            @for (t of tratamientosVisibles(); track t.idTratamiento) {
+              <option
+                [value]="t.idTratamiento"
+                [selected]="t.idTratamiento === tratamientoElegido()"
+              >
+                {{ t.nombre }}
+              </option>
             }
           </select>
         </div>
@@ -55,7 +67,12 @@
           >
             <option value="">Elegí un profesional</option>
             @for (p of profesionales(); track p.idProfesional) {
-              <option [value]="p.idProfesional">{{ p.nombre }} {{ p.apellido }}</option>
+              <option
+                [value]="p.idProfesional"
+                [selected]="p.idProfesional === profesionalElegido()"
+              >
+                {{ p.nombre }} {{ p.apellido }}
+              </option>
             }
           </select>
         </div>

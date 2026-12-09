@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -13,16 +13,13 @@ export class Login {
   error = signal('');
 
   constructor(
-    private http: HttpClient,
+    private authService: AuthService,
     private router: Router,
   ) {}
 
   entrar(email: string, contra: string) {
-    this.http.post<any>('http://localhost:3000/auth/login', { email, contra }).subscribe({
+    this.authService.login(email, contra).subscribe({
       next: (respuesta) => {
-        localStorage.setItem('token', respuesta.token);
-        localStorage.setItem('usuario', JSON.stringify(respuesta.usuario));
-
         if (respuesta.usuario.rol === 'admin') {
           this.router.navigate(['/admin']);
         } else {

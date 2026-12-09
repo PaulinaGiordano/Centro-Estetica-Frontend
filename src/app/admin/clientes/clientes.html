@@ -74,7 +74,7 @@
     </form>
   </div>
 
-  <table class="table align-middle">
+  <table class="table align-middle tabla-adaptable">
     <thead>
       <tr>
         <th>Apellido</th>
@@ -87,11 +87,11 @@
     <tbody>
       @for (c of clientes(); track c.idCliente) {
         <tr>
-          <td>{{ c.apellido }}</td>
-          <td>{{ c.nombre }}</td>
-          <td>{{ c.email }}</td>
-          <td>{{ c.telefono }}</td>
-          <td class="text-end">
+          <td data-label="Apellido">{{ c.apellido }}</td>
+          <td data-label="Nombre">{{ c.nombre }}</td>
+          <td data-label="Email">{{ c.email }}</td>
+          <td data-label="Teléfono">{{ c.telefono }}</td>
+          <td data-label="" class="text-end">
             <button class="accion" (click)="editar(c)">
               <i class="bi bi-pencil"></i>
             </button>

@@ -6,7 +6,7 @@
     </a>
   </div>
 
-  <table class="table align-middle">
+  <table class="table align-middle tabla-adaptable">
     <thead>
       <tr>
         <th></th>
@@ -18,10 +18,10 @@
     <tbody>
       @for (p of profesionales(); track p.idProfesional) {
         <tr>
-          <td><img [src]="p.imagen || '/img/sin-foto.png'" class="foto" /></td>
-          <td>{{ p.nombre }} {{ p.apellido }}</td>
-          <td>{{ p.especialidad }}</td>
-          <td class="text-end">
+          <td data-label=""><img [src]="p.imagen || '/img/sin-foto.png'" class="foto" /></td>
+          <td data-label="Nombre">{{ p.nombre }} {{ p.apellido }}</td>
+          <td data-label="Especialidad">{{ p.especialidad }}</td>
+          <td data-label="" class="text-end">
             <a
               class="accion"
               [routerLink]="['/admin/profesionales', p.idProfesional, 'horarios']"

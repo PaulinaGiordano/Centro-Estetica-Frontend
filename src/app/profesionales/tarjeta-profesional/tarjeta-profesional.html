@@ -1,0 +1,11 @@
+<div class="card h-100" (click)="seleccionar.emit(profesional())">
+  <img
+    [src]="profesional().imagen || '/img/sin-foto.png'"
+    class="card-img-top"
+    [alt]="profesional().nombre"
+  />
+  <div class="card-body text-center">
+    <h5 class="card-title">{{ profesional().nombre }} {{ profesional().apellido }}</h5>
+    <p class="especialidad">{{ profesional().especialidad }}</p>
+  </div>
+</div>

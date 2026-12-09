@@ -21,7 +21,8 @@
 }
 
 .navbar-brand.title {
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-family:
+    'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   color: #4a4747;
 }
 
@@ -32,6 +33,7 @@
 body {
   background-color: #f5e8e8;
 }
+
 .btn-login {
   background-color: #c5a0a0;
   color: white;
@@ -44,4 +46,115 @@ body {
 .btn-login:hover {
   background-color: #a88585;
   color: white;
+}
+
+/* =========================================================
+   Tablas adaptables (mobile-first)
+   En celular cada fila se ve como una tarjeta, con el nombre
+   de cada dato a la izquierda. Desde MD vuelve a ser tabla.
+   ========================================================= */
+
+.table.tabla-adaptable {
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.table.tabla-adaptable thead {
+  display: none;
+}
+
+.table.tabla-adaptable tbody,
+.table.tabla-adaptable tr,
+.table.tabla-adaptable td {
+  display: block;
+  width: 100%;
+}
+
+.table.tabla-adaptable tr {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 12px;
+  padding: 8px 0;
+}
+
+.table.tabla-adaptable td {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  padding: 6px 16px;
+  text-align: right;
+}
+
+.table.tabla-adaptable td::before {
+  content: attr(data-label);
+  font-weight: 600;
+  color: #7a4a5c;
+  text-align: left;
+}
+
+.table.tabla-adaptable td[data-label=''],
+.table.tabla-adaptable td:not([data-label]) {
+  justify-content: center;
+  text-align: center;
+}
+
+.table.tabla-adaptable td[data-label='']::before,
+.table.tabla-adaptable td:not([data-label])::before {
+  content: none;
+}
+
+/* MD: desde 768px se ve como tabla normal */
+@media (min-width: 768px) {
+  .table.tabla-adaptable {
+    display: table;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .table.tabla-adaptable thead {
+    display: table-header-group;
+  }
+
+  .table.tabla-adaptable tbody {
+    display: table-row-group;
+  }
+
+  .table.tabla-adaptable tr {
+    display: table-row;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .table.tabla-adaptable th,
+  .table.tabla-adaptable td {
+    display: table-cell;
+    width: auto;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f3e6ea;
+  }
+
+  .table.tabla-adaptable th.text-end {
+    text-align: right;
+  }
+
+  .table.tabla-adaptable td.text-end {
+    text-align: right;
+  }
+
+  .table.tabla-adaptable td.text-center {
+    text-align: center;
+  }
+
+  .table.tabla-adaptable td::before {
+    content: none;
+  }
 }

@@ -4,14 +4,29 @@
   <div class="row">
     @for (p of profesionales(); track p.idProfesional) {
       <div class="col-12 col-md-6 col-lg-4 mb-4">
-        <div class="card h-100">
-          <img [src]="p.imagen || '/img/sin-foto.png'" class="card-img-top" [alt]="p.nombre">
-          <div class="card-body text-center">
-            <h5 class="card-title">{{ p.nombre }} {{ p.apellido }}</h5>
-            <p class="especialidad">{{ p.especialidad }}</p>
-          </div>
-        </div>
+        <app-tarjeta-profesional [profesional]="p" (seleccionar)="verDetalle($event)" />
       </div>
     }
   </div>
 </div>
+
+@if (seleccionado(); as p) {
+  <div class="fondo" (click)="cerrarDetalle()">
+    <div class="detalle" (click)="$event.stopPropagation()">
+      <button class="cerrar" (click)="cerrarDetalle()" aria-label="Cerrar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+      <img [src]="p.imagen || '/img/sin-foto.png'" class="foto mb-3" [alt]="p.nombre" />
+      <h3 class="title mb-1">{{ p.nombre }} {{ p.apellido }}</h3>
+      <p class="especialidad mb-3">{{ p.especialidad }}</p>
+
+      <a
+        class="btn btn-login w-100 mt-2"
+        routerLink="/turnos"
+        [queryParams]="{ profesional: p.idProfesional }"
+        >Sacar un turno</a
+      >
+    </div>
+  </div>
+}

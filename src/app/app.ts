@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -10,15 +11,17 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('centro-estetica-angular');
 
-  constructor(private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+  ) {}
 
   get usuario() {
-    return JSON.parse(localStorage.getItem('usuario') || 'null');
+    return this.authService.usuario();
   }
 
   salir() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('usuario');
+    this.authService.salir();
     this.router.navigate(['/']);
   }
 }

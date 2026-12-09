@@ -1,27 +1,26 @@
 import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import { ProfesionalesService } from '../../services/profesionales.service';
+import { Profesional } from '../../models/modelos';
 
 @Component({
   selector: 'app-profesionales-admin',
   imports: [RouterLink],
   templateUrl: './profesionales.html',
-  styleUrl: './profesionales.css'
+  styleUrl: './profesionales.css',
 })
 export class ProfesionalesAdmin {
-  profesionales = signal<any[]>([]);
+  profesionales = signal<Profesional[]>([]);
 
-  constructor(private http: HttpClient) {
+  constructor(private profesionalesService: ProfesionalesService) {
     this.cargar();
   }
 
   cargar() {
-    this.http.get<any[]>('http://localhost:3000/profesionales')
-      .subscribe(datos => this.profesionales.set(datos));
+    this.profesionalesService.listar().subscribe((datos) => this.profesionales.set(datos));
   }
 
   borrar(id: number) {
-    this.http.delete('http://localhost:3000/profesionales/' + id)
-      .subscribe(() => this.cargar());
+    this.profesionalesService.borrar(id).subscribe(() => this.cargar());
   }
 }

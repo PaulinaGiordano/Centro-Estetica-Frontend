@@ -1,32 +1,46 @@
+/* Mobile-first: primero los estilos para celular (SM) */
 #carouselExampleAutoplaying {
-  margin-top: 30px;
+  margin-top: 20px;
   margin-bottom: 0;
 }
 
 .carousel-item img {
-  height: 800px;
+  height: 280px;
   object-fit: cover;
   object-position: center;
 }
-
-.btn-login {
-  background-color: #c5a0a0;
-  color: white;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 20px;
-  transition: background-color 0.3s ease;
-}
-
-.btn-login:hover {
-  background-color: #a88585;
-  color: white;
-}
-
 
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 50%;
-  padding: 20px;
+  padding: 14px;
+}
+
+/* MD: tablets, desde 768px */
+@media (min-width: 768px) {
+  .carousel-item img {
+    height: 480px;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    padding: 18px;
+  }
+}
+
+/* LG: computadoras, desde 992px */
+@media (min-width: 992px) {
+  #carouselExampleAutoplaying {
+    margin-top: 30px;
+  }
+
+  .carousel-item img {
+    height: 700px;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    padding: 20px;
+  }
 }

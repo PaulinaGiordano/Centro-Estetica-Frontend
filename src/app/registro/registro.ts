@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-registro',
@@ -13,7 +13,7 @@ export class Registro {
   error = signal('');
   mensaje = signal('');
 
-  constructor(private http: HttpClient) {}
+  constructor(private authService: AuthService) {}
 
   registrar(
     nombre: string,
@@ -31,9 +31,7 @@ export class Registro {
       return;
     }
 
-    const datos = { nombre, apellido, email, telefono, contra };
-
-    this.http.post<any>('http://localhost:3000/auth/registro', datos).subscribe({
+    this.authService.registro({ nombre, apellido, email, telefono, contra }).subscribe({
       next: (respuesta) => this.mensaje.set(respuesta.mensaje),
       error: (e) => this.error.set(e.error?.mensaje || 'No se pudo crear la cuenta'),
     });

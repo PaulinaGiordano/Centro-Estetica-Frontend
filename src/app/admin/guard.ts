@@ -1,14 +1,12 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-
-function usuarioActual() {
-  return JSON.parse(localStorage.getItem('usuario') || 'null');
-}
+import { AuthService } from '../services/auth.service';
 
 export const adminGuard = () => {
+  const authService = inject(AuthService);
   const router = inject(Router);
 
-  if (localStorage.getItem('token') && usuarioActual()?.rol === 'admin') {
+  if (authService.tieneRol('admin')) {
     return true;
   }
 
@@ -17,9 +15,10 @@ export const adminGuard = () => {
 };
 
 export const clienteGuard = () => {
+  const authService = inject(AuthService);
   const router = inject(Router);
 
-  if (localStorage.getItem('token') && usuarioActual()?.rol === 'cliente') {
+  if (authService.tieneRol('cliente')) {
     return true;
   }
 

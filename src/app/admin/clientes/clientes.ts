@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { ClientesService } from '../../services/clientes.service';
+import { Cliente } from '../../models/modelos';
 
 @Component({
   selector: 'app-clientes-admin',
@@ -10,21 +11,19 @@ import { RouterLink } from '@angular/router';
   styleUrl: './clientes.css',
 })
 export class ClientesAdmin {
-  clientes = signal<any[]>([]);
-  editando = signal<any>(null);
+  clientes = signal<Cliente[]>([]);
+  editando = signal<Cliente | null>(null);
   error = signal('');
 
-  constructor(private http: HttpClient) {
+  constructor(private clientesService: ClientesService) {
     this.cargar();
   }
 
   cargar() {
-    this.http
-      .get<any[]>('http://localhost:3000/clientes')
-      .subscribe((datos) => this.clientes.set(datos));
+    this.clientesService.listar().subscribe((datos) => this.clientes.set(datos));
   }
 
-  editar(cliente: any) {
+  editar(cliente: Cliente) {
     this.editando.set(cliente);
     this.error.set('');
   }
@@ -43,20 +42,10 @@ export class ClientesAdmin {
     contra: string,
     formulario: HTMLFormElement,
   ) {
-    const pedido = this.editando()
-      ? this.http.put('http://localhost:3000/clientes/' + this.editando().idCliente, {
-          nombre,
-          apellido,
-          email,
-          telefono,
-        })
-      : this.http.post('http://localhost:3000/clientes', {
-          nombre,
-          apellido,
-          email,
-          telefono,
-          contra,
-        });
+    const actual = this.editando();
+    const pedido = actual
+      ? this.clientesService.modificar(actual.idCliente, { nombre, apellido, email, telefono })
+      : this.clientesService.crear({ nombre, apellido, email, telefono, contra });
 
     pedido.subscribe({
       next: () => {
@@ -70,7 +59,7 @@ export class ClientesAdmin {
   }
 
   borrar(id: number) {
-    this.http.delete('http://localhost:3000/clientes/' + id).subscribe({
+    this.clientesService.borrar(id).subscribe({
       next: () => {
         this.error.set('');
         this.cargar();
