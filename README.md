@@ -1,59 +1,64 @@
-# CentroEsteticaAngular
+# Lumina Studio - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.5.
+Frontend del sistema de gestión del centro de estética Lumina Studio.
 
-## Development server
+- Propuesta, modelo y alcance: ver el [repositorio del backend](https://github.com/PaulinaGiordano/Centro-Estetica-Backend)
+- Backend (API): https://github.com/PaulinaGiordano/Centro-Estetica-Backend
 
-To start a local development server, run:
+## Integrantes
 
+- 51489 - Giordano Paulina
+- 53743 - Farabollini Camila
+
+## Tecnologías
+
+- Angular 22 (componentes standalone, signals, control flow `@if` / `@for`)
+- Bootstrap 5 y Bootstrap Icons
+- HttpClient con interceptor para el token JWT y guards por rol
+- Diseño mobile first (las tablas pasan a tarjetas en el celular)
+- Tests unitarios con Vitest (`ng test`) y tests end-to-end con Playwright
+
+## Instalación
+
+1. Tener el backend corriendo en `http://localhost:3000` (ver su README).
+2. Clonar el repositorio e instalar dependencias:
+   ```bash
+   git clone https://github.com/PaulinaGiordano/Centro-Estetica-Frontend.git
+   cd Centro-Estetica-Frontend
+   npm install
+   ```
+3. Levantar la app:
+   ```bash
+   npx ng serve
+   ```
+   Abrir `http://localhost:4200`.
+
+La URL de la API se configura en `src/environments/environment.ts` (producción) y `src/environments/environment.development.ts` (desarrollo), en la propiedad `apiUrl`.
+
+## Tests
+
+Tests unitarios:
 ```bash
-ng serve
+npx ng test --watch=false
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+Tests end-to-end (la primera vez hay que instalar el navegador):
 ```bash
-ng generate component component-name
+npx playwright install chromium
+npx playwright test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Funcionalidades
 
-```bash
-ng generate --help
-```
+**Público:** inicio, listado de tratamientos y profesionales con detalle, registro e inicio de sesión.
 
-## Building
+**Cliente:** reservar turno (tratamiento, profesional, fecha y hora disponibles), ver sus turnos, cancelarlos y reprogramarlos.
 
-To build the project run:
+**Admin:** CRUD de tratamientos, profesionales, horarios de cada profesional y clientes; listado de turnos filtrado por estado y fecha, cambio de estado y eliminación.
 
-```bash
-ng build
-```
+## Usuarios de prueba
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Rol | Email | Contraseña |
+| :--- | :--- | :--- |
+| Admin | ana.torres@lumina.com | 123456 |
+| Cliente | Crear una cuenta desde "Registrate" | - |
